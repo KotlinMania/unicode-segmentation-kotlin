@@ -1,22 +1,34 @@
-#if canImport(Testing)
 import Testing
 import UnicodeSegmentation
+import KotlinStdlib
 
-@Suite("UnicodeSegmentation Swift Export Suite")
+@Suite("Unicode grapheme export behavior")
 struct UnicodeSegmentationExportTests {
-    @Test("Swift module loads cleanly")
-    func swiftModuleLoads() {
-        #expect(Bool(true), "UnicodeSegmentation swift module imported cleanly")
+    private let source = "a\u{0310}e\u{0301}o\u{0308}\u{0332}\r\n"
+    private let clusters = ["a\u{0310}", "e\u{0301}", "o\u{0308}\u{0332}", "\r\n"]
+
+    @Test
+    func testGraphemesFollowTheReadmeExample() throws {
+        let graphemes = newGraphemes(s: source, isExtended: true)
+        #expect(graphemes.asString() == source)
+        let iterator = graphemes.iterator()
+        for cluster in clusters {
+            #expect(iterator.hasNext())
+            #expect(try #require(iterator.next() as? String) == cluster)
+        }
+        #expect(!iterator.hasNext())
+    }
+
+    @Test
+    func testGraphemeIndicesReturnOffsets() throws {
+        let iterator = newGraphemeIndices(s: source, isExtended: true).iterator()
+        let offsets: [Int32] = [0, 2, 4, 7]
+        for (offset, cluster) in zip(offsets, clusters) {
+            #expect(iterator.hasNext())
+            let item = try #require(iterator.next() as? GraphemeIndex)
+            #expect(item.index == offset)
+            #expect(item.value == cluster)
+        }
+        #expect(!iterator.hasNext())
     }
 }
-#elseif canImport(XCTest)
-import XCTest
-import UnicodeSegmentation
-
-final class UnicodeSegmentationExportTests: XCTestCase {
-    func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "UnicodeSegmentation swift module imported cleanly")
-    }
-}
-#endif
-
