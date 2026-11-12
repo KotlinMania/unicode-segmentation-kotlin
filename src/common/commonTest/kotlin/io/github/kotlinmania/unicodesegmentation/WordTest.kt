@@ -25,9 +25,9 @@ class WordTest {
         assertEquals(
             listOf(
                 GraphemeIndex(0, "a\u0310"),
-                GraphemeIndex(2, "e\u0301"),
-                GraphemeIndex(4, "o\u0308\u0332"),
-                GraphemeIndex(7, "\r\n"),
+                GraphemeIndex(3, "e\u0301"),
+                GraphemeIndex(6, "o\u0308\u0332"),
+                GraphemeIndex(11, "\r\n"),
             ),
             indices,
         )
@@ -69,8 +69,8 @@ class WordTest {
                 WordIndex(9, " "),
                 WordIndex(10, "29.3"),
                 WordIndex(14, "\u00b0"),
-                WordIndex(15, "F"),
-                WordIndex(16, "!"),
+                WordIndex(16, "F"),
+                WordIndex(17, "!"),
             ),
             bounds,
         )

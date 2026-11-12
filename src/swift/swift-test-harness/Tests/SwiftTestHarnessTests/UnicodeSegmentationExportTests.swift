@@ -22,7 +22,7 @@ struct UnicodeSegmentationExportTests {
     @Test
     func testGraphemeIndicesReturnOffsets() throws {
         let iterator = newGraphemeIndices(s: source, isExtended: true).iterator()
-        let offsets: [Int32] = [0, 2, 4, 7]
+        let offsets: [Int32] = [0, 3, 6, 11]
         for (offset, cluster) in zip(offsets, clusters) {
             #expect(iterator.hasNext())
             let item = try #require(iterator.next() as? GraphemeIndex)

@@ -3,15 +3,21 @@ package io.github.kotlinmania.unicodesegmentation
 
 import io.github.kotlinmania.unicodesegmentation.graphemeCategory as lookupGraphemeCategory
 
-/** External sequence for grapheme clusters and offsets. */
+/** External sequence for grapheme clusters and UTF-8 byte offsets. */
 class GraphemeIndices internal constructor(
     private val string: String,
     private val isExtended: Boolean,
 ) : Sequence<GraphemeIndex> {
-    override fun iterator(): Iterator<GraphemeIndex> =
-        graphemeRanges(string, isExtended)
-            .map { range -> GraphemeIndex(range.first, string.substring(range.first, range.second)) }
-            .iterator()
+    override fun iterator(): Iterator<GraphemeIndex> {
+        var byteOffset = 0
+        return graphemeRanges(string, isExtended)
+            .map { range ->
+                val value = string.substring(range.first, range.second)
+                val entry = GraphemeIndex(byteOffset, value)
+                byteOffset += value.encodeToByteArray().size
+                entry
+            }.iterator()
+    }
 
     /** View the underlying data as a slice of the original string. */
     fun asStr(): String = string
@@ -37,7 +43,7 @@ class Graphemes internal constructor(
     fun asString(): String = string
 }
 
-/** A grapheme cluster and its offset in the original string. */
+/** A grapheme cluster and its UTF-8 byte offset in the original string. */
 data class GraphemeIndex(
     val index: Int,
     val value: String,

@@ -114,14 +114,20 @@ class USentenceBounds internal constructor(
     fun asString(): String = string
 }
 
-/** External iterator for sentence boundaries and offsets. */
+/** External iterator for sentence boundaries and UTF-8 byte offsets. */
 class USentenceBoundIndices internal constructor(
     private val string: String,
 ) : Sequence<SentenceIndex> {
-    override fun iterator(): Iterator<SentenceIndex> =
-        sentenceRanges(string)
-            .map { range -> SentenceIndex(range.first, string.substring(range.first, range.second)) }
-            .iterator()
+    override fun iterator(): Iterator<SentenceIndex> {
+        var byteOffset = 0
+        return sentenceRanges(string)
+            .map { range ->
+                val value = string.substring(range.first, range.second)
+                val entry = SentenceIndex(byteOffset, value)
+                byteOffset += value.encodeToByteArray().size
+                entry
+            }.iterator()
+    }
 
     /** View the underlying data as a slice of the original string. */
     fun asStr(): String = string
@@ -130,7 +136,7 @@ class USentenceBoundIndices internal constructor(
     fun asString(): String = string
 }
 
-/** A sentence-boundary item and its offset in the original string. */
+/** A sentence-boundary item and its UTF-8 byte offset in the original string. */
 data class SentenceIndex(
     val index: Int,
     val value: String,

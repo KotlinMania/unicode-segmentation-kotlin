@@ -44,14 +44,20 @@ class UWordBounds internal constructor(
     fun asString(): String = string
 }
 
-/** External iterator for word boundaries and offsets. */
+/** External iterator for word boundaries and UTF-8 byte offsets. */
 class UWordBoundIndices internal constructor(
     private val string: String,
 ) : Sequence<WordIndex> {
-    override fun iterator(): Iterator<WordIndex> =
-        wordRanges(string)
-            .map { range -> WordIndex(range.first, string.substring(range.first, range.second)) }
-            .iterator()
+    override fun iterator(): Iterator<WordIndex> {
+        var byteOffset = 0
+        return wordRanges(string)
+            .map { range ->
+                val value = string.substring(range.first, range.second)
+                val entry = WordIndex(byteOffset, value)
+                byteOffset += value.encodeToByteArray().size
+                entry
+            }.iterator()
+    }
 
     /** View the underlying data as a slice of the original string. */
     fun asStr(): String = string
@@ -60,7 +66,7 @@ class UWordBoundIndices internal constructor(
     fun asString(): String = string
 }
 
-/** A word-boundary item and its offset in the original string. */
+/** A word-boundary item and its UTF-8 byte offset in the original string. */
 data class WordIndex(
     val index: Int,
     val value: String,
