@@ -204,8 +204,7 @@ class UpstreamTest {
     }
 }
 
-// Unicode's official tests don't really test longer chains of flag emoji
-// TODO This could be improved with more tests like flag emoji with interspersed Extend chars and ZWJ
+// Unicode's official tests don't cover longer chains of flag emoji.
 private val extraWordTests: List<Pair<String, List<String>>> =
     listOf(
         Pair("\uD83C\uDDE6\uD83C\uDDEB\uD83C\uDDE6\uD83C\uDDFD\uD83C\uDDE6\uD83C\uDDF1\uD83C\uDDE9\uD83C\uDDFF\uD83C\uDDE6\uD83C\uDDF8\uD83C\uDDE6\uD83C\uDDE9\uD83C\uDDE6\uD83C\uDDF4", listOf("\uD83C\uDDE6\uD83C\uDDEB", "\uD83C\uDDE6\uD83C\uDDFD", "\uD83C\uDDE6\uD83C\uDDF1", "\uD83C\uDDE9\uD83C\uDDFF", "\uD83C\uDDE6\uD83C\uDDF8", "\uD83C\uDDE6\uD83C\uDDE9", "\uD83C\uDDE6\uD83C\uDDF4")),
