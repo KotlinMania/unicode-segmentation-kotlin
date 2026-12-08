@@ -169,7 +169,7 @@ Yanked due to accidental breakage and MSRV mistag.
 
 ```kotlin
 dependencies {
-    implementation("io.github.kotlinmania:unicode-segmentation-kotlin:0.2.0")
+    implementation("io.github.kotlinmania:unicode-segmentation-kotlin:0.2.1")
 }
 ```
 
@@ -202,7 +202,7 @@ dependencies {
 
 ### Porting guidelines
 
-See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for translator discipline, port-lint header convention, and Rust → Kotlin idiom mapping.
+See [AGENTS.md](AGENTS.md) for translator discipline, port-lint header convention, and Rust → Kotlin idiom mapping.
 
 ### License
 

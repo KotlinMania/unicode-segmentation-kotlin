@@ -16,15 +16,15 @@ For every Rust crate this repo owns (under `tmp/`), this file lists every **cros
 
 | package | module | inbound use sites | distinct caller crates | distinct caller repos | codex sites |
 |---|---|---:|---:|---:|---:|
-| `unicode-segmentation` | `unicode_segmentation` | 10 | 5 | 4 | 4 |
+| `unicode-segmentation` | `unicode_segmentation` | 13 | 7 | 6 | 4 |
 
 ## `unicode-segmentation`
 
-### Inbound symbols (1 distinct, 10 total `use` sites)
+### Inbound symbols (1 distinct, 13 total `use` sites)
 
 Sorted by codex demand, then total demand. The first symbols are the priority queue for porting `unicode-segmentation`.
 
-#### `unicode_segmentation::UnicodeSegmentation` — 10 site(s) (4 codex, 6 other, 5 caller crates)
+#### `unicode_segmentation::UnicodeSegmentation` — 13 site(s) (4 codex, 9 other, 7 caller crates)
 
 - ✅ `codex-kotlin/codex-tui` `src/bottom_pane/textarea.rs:34` — `use unicode_segmentation::UnicodeSegmentation`
 - ✅ `codex-kotlin/codex-tui` `src/chatwidget.rs:372` — `use unicode_segmentation::UnicodeSegmentation`
@@ -36,3 +36,6 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `ratatui-kotlin/ratatui-core` `src/text/line.rs:1252` — `use unicode_segmentation::UnicodeSegmentation`
 - `ratatui-kotlin/ratatui-core` `src/text/span.rs:4` — `use unicode_segmentation::UnicodeSegmentation`
 - `ratatui-kotlin/ratatui-widgets` `src/reflow.rs:10` — `use unicode_segmentation::UnicodeSegmentation`
+- `tokenizers-kotlin/tokenizers` `src/normalizers/precompiled.rs:4` — `use unicode_segmentation::UnicodeSegmentation`
+- `tui-logger-kotlin/tui-logger` `src/widget/smart.rs:4` — `use unicode_segmentation::UnicodeSegmentation`
+- _… and 1 more site(s)._

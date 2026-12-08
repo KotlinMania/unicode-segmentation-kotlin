@@ -5,7 +5,7 @@
     "lang": "rust"
   },
   "target": {
-    "path": "src/commonMain/kotlin/io/github/kotlinmania/unicodesegmentation",
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/unicodesegmentation",
     "lang": "kotlin"
   },
   "checks": {
